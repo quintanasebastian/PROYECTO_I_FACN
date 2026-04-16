@@ -3,55 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Serie de Taylor - Seno</title>
+  <title>Serie de Taylor y Péndulo Simple</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <div class="contenedor">
     <header class="header">
-      <h1>Serie de Taylor para sin(x)</h1>
-      <p>Aproximación: sin(x) ≈ x - x³/3! + x⁵/5! - x⁷/7! + ...</p>
+      <h1>Análisis Numérico: Serie de Taylor y Péndulo Simple</h1>
+      <p>Comparación de aproximaciones numéricas y método de Euler</p>
     </header>
 
     <main class="main">
-      <section class="panel">
-        <h2>Parámetros</h2>
-        <div class="inputs">
-          <div class="campo">
-            <label for="rango">Rango:</label>
-            <input type="number" id="rango" value="6.28" step="0.1">
+      <!-- SERIE DE TAYLOR -->
+      <section class="tab">
+        <h2>Serie de Taylor para sin(x)</h2>
+        
+        <section class="panel">
+          <h3>Parámetros</h3>
+          <div class="inputs">
+            <div class="campo">
+              <label for="rango">Rango:</label>
+              <input type="number" id="rango" value="6.28" step="0.1">
+            </div>
+            <div class="campo">
+              <label for="terminos">Términos (n):</label>
+              <input type="number" id="terminos" value="5" min="1" max="20">
+            </div>
           </div>
-          <div class="campo">
-            <label for="terminos">Términos (n):</label>
-            <input type="number" id="terminos" value="5" min="1" max="20">
+          <button id="btnCalcularTaylor" class="boton">Calcular Taylor</button>
+        </section>
+
+        <section class="seccion">
+          <h3>Gráfica</h3>
+          <div class="contenedor-grafica">
+            <canvas id="graficaTaylor"></canvas>
           </div>
-        </div>
-        <button id="btnCalcular" class="boton">Calcular</button>
+        </section>
+
+        <section class="seccion">
+          <h3>Tabla de Valores</h3>
+          <table id="tablaTaylor">
+            <thead>
+              <tr>
+                <th>x</th>
+                <th>sin(x) - Taylor</th>
+                <th>sin(x) - Exacto</th>
+                <th>Error</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="4">Presiona Calcular</td></tr>
+            </tbody>
+          </table>
+        </section>
       </section>
 
-      <section class="seccion">
-        <h2>Gráfica</h2>
-        <div class="contenedor-grafica">
-          <canvas id="grafica"></canvas>
-        </div>
-      </section>
+      <!-- PÉNDULO SIMPLE -->
+      <section class="tab">
+        <h2>Simulación de Péndulo Simple - Método de Euler</h2>
+        <p style="color: #666; margin-bottom: 20px;">
+          Ecuación: d²θ/dt² + (g/L)·sin(θ) = 0
+        </p>
+        
+        <section class="panel">
+          <h3>Parámetros del Péndulo</h3>
+          <div class="inputs">
+            <div class="campo">
+              <label for="theta0">θ₀ (ángulo inicial) [rad]:</label>
+              <input type="number" id="theta0" value="0.5" step="0.1">
+            </div>
+            <div class="campo">
+              <label for="omega0">ω₀ (velocidad angular) [rad/s]:</label>
+              <input type="number" id="omega0" value="0" step="0.1">
+            </div>
+            <div class="campo">
+              <label for="L">L (longitud) [m]:</label>
+              <input type="number" id="L" value="1" step="0.1" min="0.1">
+            </div>
+            <div class="campo">
+              <label for="h">h (tamaño del paso) [s]:</label>
+              <input type="number" id="h" value="0.01" step="0.001" min="0.001">
+            </div>
+            <div class="campo">
+              <label for="totalTime">Tiempo total [s]:</label>
+              <input type="number" id="totalTime" value="10" step="0.1" min="0.1">
+            </div>
+            <div class="campo">
+              <label for="n">n (términos de Taylor):</label>
+              <input type="number" id="n" value="5" min="1" max="20">
+            </div>
+          </div>
+          <button id="btnCalcularPendulo" class="boton">Simular Péndulo</button>
+        </section>
 
-      <section class="seccion">
-        <h2>Tabla de Valores</h2>
-        <table id="tabla">
-          <thead>
-            <tr>
-              <th>x</th>
-              <th>sin(x) - Taylor</th>
-              <th>sin(x) - Exacto</th>
-              <th>Error</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td colspan="4">Presiona Calcular</td></tr>
-          </tbody>
-        </table>
+        <section class="seccion">
+          <h3>Gráficas</h3>
+          <div class="grid-graficas">
+            <div class="contenedor-grafica">
+              <canvas id="graficaTheta"></canvas>
+            </div>
+            <div class="contenedor-grafica">
+              <canvas id="graficaOmega"></canvas>
+            </div>
+            <div class="contenedor-grafica">
+              <canvas id="graficaFase"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="seccion">
+          <h3>Tabla de Valores</h3>
+          <table id="tablaPendulo">
+            <thead>
+              <tr>
+                <th>Tiempo (s)</th>
+                <th>Ángulo θ (rad)</th>
+                <th>Velocidad ω (rad/s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="3">Presiona Simular</td></tr>
+            </tbody>
+          </table>
+        </section>
       </section>
     </main>
 
@@ -59,38 +134,53 @@
     </footer>
   </div>
 
-  <script>
-    // Calcular seno con Serie de Taylor
-    function calcularSenoTaylor(x, n) {
-      let resultado = 0;
-      for (let i = 0; i < n; i++) {
-        let numerador = Math.pow(-1, i) * Math.pow(x, 2 * i + 1);
-        let factorial = 1;
-        for (let j = 1; j <= 2 * i + 1; j++) {
-          factorial *= j;
-        }
-        resultado += numerador / factorial;
-      }
-      return resultado;
+  <script type="module">
+    import { calcularSenoTaylor, generarPuntos } from './dist/taylor.js';
+    import { eulerPendulo } from './dist/euler.js';
+
+    let graficas = {};
+
+    function inicializar() {
+      document.getElementById('btnCalcularTaylor')?.addEventListener('click', ejecutarTaylor);
+      document.getElementById('btnCalcularPendulo')?.addEventListener('click', ejecutarPendulo);
+      console.log("Inicialización completada");
     }
 
-    // Generar puntos
-    function generarPuntos(inicio, fin, paso, n) {
-      const x = [];
-      const senoTaylor = [];
-      const senoExacto = [];
-      for (let valor = inicio; valor <= fin; valor += paso) {
-        x.push(valor);
-        senoTaylor.push(calcularSenoTaylor(valor, n));
-        senoExacto.push(Math.sin(valor));
-      }
-      return { x, senoTaylor, senoExacto };
+    function ejecutarTaylor() {
+      console.log("Ejecutar Taylor");
+      const rango = parseFloat(document.getElementById('rango').value) || 6.28;
+      const terminos = parseInt(document.getElementById('terminos').value) || 5;
+      const datos = generarPuntos(-rango, rango, 0.1, terminos);
+      mostrarTablaTaylor(datos);
+      crearGraficaTaylor(datos, terminos);
     }
 
-    let grafica = null;
+    function ejecutarPendulo() {
+      console.log("Ejecutar Péndulo");
+      const theta0 = parseFloat(document.getElementById('theta0').value) || 0.5;
+      const omega0 = parseFloat(document.getElementById('omega0').value) || 0;
+      const L = parseFloat(document.getElementById('L').value) || 1;
+      const h = parseFloat(document.getElementById('h').value) || 0.01;
+      const totalTime = parseFloat(document.getElementById('totalTime').value) || 10;
+      const n = parseInt(document.getElementById('n').value) || 5;
+      const g = 9.81;
 
-    function mostrarTabla(datos) {
-      const tbody = document.querySelector('#tabla tbody');
+      const resultado = eulerPendulo({
+        theta0,
+        omega0,
+        L,
+        g,
+        h,
+        totalTime,
+        calcularSeno: (x) => calcularSenoTaylor(x, n)
+      });
+
+      mostrarTablaPendulo(resultado);
+      crearGraficaPendulo(resultado);
+    }
+
+    function mostrarTablaTaylor(datos) {
+      const tbody = document.querySelector('#tablaTaylor tbody');
       if (!tbody) return;
       tbody.innerHTML = '';
       const paso = Math.max(1, Math.floor(datos.x.length / 20));
@@ -98,63 +188,84 @@
         if (i % paso !== 0 && i !== datos.x.length - 1) return;
         const error = Math.abs(datos.senoExacto[i] - datos.senoTaylor[i]);
         const fila = tbody.insertRow();
-        fila.innerHTML = `
-          <td>${val.toFixed(3)}</td>
-          <td>${datos.senoTaylor[i].toFixed(8)}</td>
-          <td>${datos.senoExacto[i].toFixed(8)}</td>
-          <td>${error.toExponential(3)}</td>
-        `;
+        fila.innerHTML = `<td>${val.toFixed(3)}</td><td>${datos.senoTaylor[i].toFixed(8)}</td><td>${datos.senoExacto[i].toFixed(8)}</td><td>${error.toExponential(3)}</td>`;
       });
     }
 
-    function crearGrafica(datos, n) {
-      if (grafica) grafica.destroy();
-      const canvas = document.getElementById('grafica');
+    function crearGraficaTaylor(datos, n) {
+      if (graficas['taylor']) graficas['taylor'].destroy();
+      const canvas = document.getElementById('graficaTaylor');
       if (!canvas) return;
-      grafica = new Chart(canvas, {
+      graficas['taylor'] = new Chart(canvas, {
         type: 'line',
         data: {
           labels: datos.x.map(v => v.toFixed(2)),
           datasets: [
-            {
-              label: `sin(x) - Serie de Taylor (n=${n})`,
-              data: datos.senoTaylor,
-              borderColor: '#3b82f6',
-              backgroundColor: 'rgba(59, 130, 246, 0.1)',
-              borderWidth: 2,
-              tension: 0.1,
-              pointRadius: 0
-            },
-            {
-              label: 'sin(x) - Valor Exacto',
-              data: datos.senoExacto,
-              borderColor: '#10b981',
-              borderDash: [5, 5],
-              borderWidth: 2,
-              tension: 0.1,
-              pointRadius: 0
-            }
+            { label: `sin(x) - Serie de Taylor (n=${n})`, data: datos.senoTaylor, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', borderWidth: 2, tension: 0.1, pointRadius: 0 },
+            { label: 'sin(x) - Valor Exacto', data: datos.senoExacto, borderColor: '#10b981', borderDash: [5, 5], borderWidth: 2, tension: 0.1, pointRadius: 0 }
           ]
         },
-        options: {
-          responsive: true,
-          plugins: {
-            legend: { display: true },
-            title: { display: true, text: 'Serie de Taylor: sin(x)' }
-          }
-        }
+        options: { responsive: true, plugins: { legend: { display: true }, title: { display: true, text: 'Serie de Taylor: sin(x)' } }, maintainAspectRatio: false }
       });
     }
 
-    function calcular() {
-      const rango = parseFloat(document.getElementById('rango').value) || 6.28;
-      const n = parseInt(document.getElementById('terminos').value) || 5;
-      const datos = generarPuntos(-rango, rango, 0.1, n);
-      mostrarTabla(datos);
-      crearGrafica(datos, n);
+    function mostrarTablaPendulo(resultado) {
+      const tbody = document.querySelector('#tablaPendulo tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const paso = Math.max(1, Math.floor(resultado.tiempo.length / 20));
+      resultado.tiempo.forEach((t, i) => {
+        if (i % paso !== 0 && i !== resultado.tiempo.length - 1) return;
+        const fila = tbody.insertRow();
+        fila.innerHTML = `<td>${t.toFixed(4)}</td><td>${resultado.theta[i].toFixed(6)}</td><td>${resultado.omega[i].toFixed(6)}</td>`;
+      });
     }
 
-    document.getElementById('btnCalcular').addEventListener('click', calcular);
+    function crearGraficaPendulo(resultado) {
+      if (graficas['theta']) graficas['theta'].destroy();
+      const canvasTheta = document.getElementById('graficaTheta');
+      if (canvasTheta) {
+        graficas['theta'] = new Chart(canvasTheta, {
+          type: 'line',
+          data: {
+            labels: resultado.tiempo.map(t => t.toFixed(2)),
+            datasets: [{ label: 'θ(t)', data: resultado.theta, borderColor: '#3b82f6', borderWidth: 2, tension: 0.1, pointRadius: 0, fill: false }]
+          },
+          options: { responsive: true, plugins: { legend: { display: true }, title: { display: true, text: 'Ángulo vs Tiempo' } }, maintainAspectRatio: false }
+        });
+      }
+
+      if (graficas['omega']) graficas['omega'].destroy();
+      const canvasOmega = document.getElementById('graficaOmega');
+      if (canvasOmega) {
+        graficas['omega'] = new Chart(canvasOmega, {
+          type: 'line',
+          data: {
+            labels: resultado.tiempo.map(t => t.toFixed(2)),
+            datasets: [{ label: 'ω(t)', data: resultado.omega, borderColor: '#f59e0b', borderWidth: 2, tension: 0.1, pointRadius: 0, fill: false }]
+          },
+          options: { responsive: true, plugins: { legend: { display: true }, title: { display: true, text: 'Velocidad Angular vs Tiempo' } }, maintainAspectRatio: false }
+        });
+      }
+
+      if (graficas['fase']) graficas['fase'].destroy();
+      const canvasFase = document.getElementById('graficaFase');
+      if (canvasFase) {
+        graficas['fase'] = new Chart(canvasFase, {
+          type: 'scatter',
+          data: {
+            datasets: [{ label: 'Espacio de Fase', data: resultado.theta.map((th, i) => ({ x: th, y: resultado.omega[i] })), borderColor: '#6366f1', backgroundColor: 'rgba(99, 102, 241, 0.6)', showLine: true, fill: false }]
+          },
+          options: { responsive: true, plugins: { legend: { display: true }, title: { display: true, text: 'Espacio de Fase' } }, scales: { x: { title: { display: true, text: 'θ (rad)' } }, y: { title: { display: true, text: 'ω (rad/s)' } } }, maintainAspectRatio: false }
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', inicializar);
+    } else {
+      inicializar();
+    }
   </script>
 </body>
 </html>
