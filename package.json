@@ -1,0 +1,15 @@
+{
+  "name": "serie-taylor-seno",
+  "version": "1.0.0",
+  "description": "Aplicación para calcular sin(x) usando Serie de Taylor",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0"
+  }
+}

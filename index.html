@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serie de Taylor - Seno</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="header">
+      <h1>Serie de Taylor para sin(x)</h1>
+      <p>Aproximación: sin(x) ≈ x - x³/3! + x⁵/5! - x⁷/7! + ...</p>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <h2>Parámetros</h2>
+        <div class="inputs">
+          <div class="campo">
+            <label for="rango">Rango:</label>
+            <input type="number" id="rango" value="6.28" step="0.1">
+          </div>
+          <div class="campo">
+            <label for="terminos">Términos (n):</label>
+            <input type="number" id="terminos" value="5" min="1" max="20">
+          </div>
+        </div>
+        <button id="btnCalcular" class="boton">Calcular</button>
+      </section>
+
+      <section class="seccion">
+        <h2>Gráfica</h2>
+        <div class="contenedor-grafica">
+          <canvas id="grafica"></canvas>
+        </div>
+      </section>
+
+      <section class="seccion">
+        <h2>Tabla de Valores</h2>
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>x</th>
+              <th>sin(x) - Taylor</th>
+              <th>sin(x) - Exacto</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4">Presiona Calcular</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="footer">
+    </footer>
+  </div>
+
+  <script>
+    // Calcular seno con Serie de Taylor
+    function calcularSenoTaylor(x, n) {
+      let resultado = 0;
+      for (let i = 0; i < n; i++) {
+        let numerador = Math.pow(-1, i) * Math.pow(x, 2 * i + 1);
+        let factorial = 1;
+        for (let j = 1; j <= 2 * i + 1; j++) {
+          factorial *= j;
+        }
+        resultado += numerador / factorial;
+      }
+      return resultado;
+    }
+
+    // Generar puntos
+    function generarPuntos(inicio, fin, paso, n) {
+      const x = [];
+      const senoTaylor = [];
+      const senoExacto = [];
+      for (let valor = inicio; valor <= fin; valor += paso) {
+        x.push(valor);
+        senoTaylor.push(calcularSenoTaylor(valor, n));
+        senoExacto.push(Math.sin(valor));
+      }
+      return { x, senoTaylor, senoExacto };
+    }
+
+    let grafica = null;
+
+    function mostrarTabla(datos) {
+      const tbody = document.querySelector('#tabla tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const paso = Math.max(1, Math.floor(datos.x.length / 20));
+      datos.x.forEach((val, i) => {
+        if (i % paso !== 0 && i !== datos.x.length - 1) return;
+        const error = Math.abs(datos.senoExacto[i] - datos.senoTaylor[i]);
+        const fila = tbody.insertRow();
+        fila.innerHTML = `
+          <td>${val.toFixed(3)}</td>
+          <td>${datos.senoTaylor[i].toFixed(8)}</td>
+          <td>${datos.senoExacto[i].toFixed(8)}</td>
+          <td>${error.toExponential(3)}</td>
+        `;
+      });
+    }
+
+    function crearGrafica(datos, n) {
+      if (grafica) grafica.destroy();
+      const canvas = document.getElementById('grafica');
+      if (!canvas) return;
+      grafica = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: datos.x.map(v => v.toFixed(2)),
+          datasets: [
+            {
+              label: `sin(x) - Serie de Taylor (n=${n})`,
+              data: datos.senoTaylor,
+              borderColor: '#3b82f6',
+              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              borderWidth: 2,
+              tension: 0.1,
+              pointRadius: 0
+            },
+            {
+              label: 'sin(x) - Valor Exacto',
+              data: datos.senoExacto,
+              borderColor: '#10b981',
+              borderDash: [5, 5],
+              borderWidth: 2,
+              tension: 0.1,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: true },
+            title: { display: true, text: 'Serie de Taylor: sin(x)' }
+          }
+        }
+      });
+    }
+
+    function calcular() {
+      const rango = parseFloat(document.getElementById('rango').value) || 6.28;
+      const n = parseInt(document.getElementById('terminos').value) || 5;
+      const datos = generarPuntos(-rango, rango, 0.1, n);
+      mostrarTabla(datos);
+      crearGrafica(datos, n);
+    }
+
+    document.getElementById('btnCalcular').addEventListener('click', calcular);
+  </script>
+</body>
+</html>
